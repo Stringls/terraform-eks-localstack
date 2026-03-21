@@ -6,6 +6,12 @@ variable "region" {
   default = "us-east-1"
 }
 
+variable "project_name" {
+  description = "The Project name"
+  type = string
+  default = "terraform-eks-vpc"
+}
+
 variable "environment" {
   description = "Type of environment"
   type = string
@@ -26,6 +32,12 @@ variable "cidr" {
 
 variable "public_subnets" {
   description = "The number of public subnets"
+  type = number
+  default = 2
+}
+
+variable "private_subnets" {
+  description = "The number of private subnets"
   type = number
   default = 2
 }
@@ -54,8 +66,3 @@ variable "vpc_tags" {
   default = {}
 }
 
-variable "public_subnet_tags" {
-  description = "Public Subnet additional tags"
-  type = map(string)
-  default = {}
-}

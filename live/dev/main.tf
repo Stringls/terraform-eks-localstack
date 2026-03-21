@@ -2,4 +2,7 @@
 
 module "vpc" {
   source = "../../modules/vpc"
+
+  name = "dev"
+  environment = "dev"
 }
